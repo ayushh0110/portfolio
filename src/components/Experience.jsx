@@ -2,16 +2,23 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 
 const experience = [
   {
+    company: 'AI Training Data & Evaluation',
+    role: 'Contract — Shipd (YC W24) & AfterQuery Experts (YC W25)',
+    date: 'Jun 2025 – Present',
+    icon: '🧠',
+    bullets: [
+      'Craft expert-level software engineering tasks for Datacurve\'s gamified annotation platform — designing multi-step coding challenges (feature additions, bug fixes, refactors on real repositories) with automated test harnesses that validate AI agent outputs end-to-end, producing frontier-quality training data used by foundation model labs and AI dev-tool startups.',
+      'Contribute to AfterQuery\'s expert data pipeline as a domain specialist — building reinforcement-learning environments and custom coding benchmarks calibrated to stress-test frontier models, generating high-signal RLHF and post-training data across software engineering tasks (code generation, debugging, performance optimization, system design reasoning).',
+    ],
+  },
+  {
     company: 'Cognizant Technology Solutions',
-    role: 'Programmer Analyst',
+    role: 'Programmer Analyst, AI Validation (Healthcare)',
     date: 'Oct 2025 – Present',
     icon: '🏢',
     bullets: [
-      'Designed edge-case test matrices across 50+ critical data workflows for Abbott Healthcare in HIPAA-regulated environments, reducing production defect leakage by ~30%.',
-      'Cut defect resolution cycle by ~40% via structured log-analysis workflows tracing root causes across distributed service layers.',
-      'Increased test coverage from ~60% to ~85% by building regression suites targeting high-risk data pipelines.',
-      'Collaborated with cross-functional teams (development, QA, product) to define acceptance criteria and validate data integrity across ETL pipelines.',
-      'Maintained defect triage and reporting workflows using Jira, contributing to sprint retrospectives and continuous process improvements.',
+      'Evaluate LLM-generated outputs for an AI copilot in a HIPAA/FDA-regulated clinical environment, defining accuracy, compliance, and data-integrity acceptance criteria across production data pipelines.',
+      'Built structured log-analysis workflows tracing model-generated data through distributed service layers to persistence; automated edge-case detection, raising defect coverage to ~85%.',
     ],
   },
   {
@@ -50,7 +57,7 @@ export default function Experience() {
         <p className="section-label">Where I've worked</p>
         <h2 className="section-title">Work <span className="grad-text">Experience</span></h2>
         <p className="section-subtitle">
-          Industry exposure across enterprise software validation and AI product development.
+          Industry exposure across AI training data authoring, enterprise software validation, and AI product development.
         </p>
         <div className="exp-timeline">
           {experience.map((exp, i) => (

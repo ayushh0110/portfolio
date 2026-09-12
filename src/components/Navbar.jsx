@@ -13,7 +13,9 @@ export default function Navbar() {
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
     { label: 'Experience', href: '#experience' },
+    { label: 'Traction', href: '#recognition' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Open Source', href: '#opensource' },
     { label: 'Contact', href: '#contact' },
   ];
 

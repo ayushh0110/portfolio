@@ -13,9 +13,9 @@ export default function Hero() {
           </h1>
 
           <p className="hero-sub fade-in">
-            Software Development Engineer & AI/ML Developer. I build autonomous agents,
-            full-stack applications, and intelligent systems — from agentic pipelines
-            to production-deployed ML models.
+            Applied ML / LLM Engineer — Fine-Tuning · Agentic Systems · RAG · Production Inference.
+            Creator of ScreenMind (3,000+ installs, 200+ stars). Landing fixes across major
+            LLM-infrastructure repos. Building tools that ship.
           </p>
 
           <div className="hero-actions fade-in">
@@ -56,6 +56,17 @@ export default function Hero() {
               </svg>
             </a>
             <a
+              href="https://x.com/ayushh_ss"
+              target="_blank"
+              rel="noreferrer"
+              className="social-link"
+              title="X (Twitter)"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a
               href="mailto:shekharayush56@gmail.com"
               className="social-link"
               title="Email"
@@ -74,20 +85,35 @@ export default function Hero() {
             >
               🤗
             </a>
+            <a
+              href="https://dev.to/ayushh0110"
+              target="_blank"
+              rel="noreferrer"
+              className="social-link"
+              title="DEV.to Articles"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6v4.36h.58c.37 0 .67-.08.87-.25.21-.18.31-.47.31-.92v-1.97c0-.48-.12-.8-.34-.99zm13.37-7.11H3.2C1.99 2.94 1 3.93 1 5.14v13.72c0 1.21.99 2.2 2.2 2.2h17.6c1.21 0 2.2-.99 2.2-2.2V5.14c0-1.21-.99-2.2-2.2-2.2zM9.02 14.88c0 .59-.22 1.04-.66 1.37-.43.33-1.08.5-1.93.5H4.83V7.25h1.6c.85 0 1.5.17 1.93.5.44.33.66.79.66 1.37v5.76zm4.87-5.67c0 .26-.08.47-.25.64-.17.17-.39.25-.67.25h-1.59V12h1.59c.28 0 .5.08.67.25.17.17.25.38.25.64 0 .26-.08.47-.25.64-.17.17-.39.25-.67.25h-1.59v1.92h1.59c.28 0 .5.08.67.25.17.17.25.38.25.64 0 .26-.08.47-.25.64-.17.17-.39.25-.67.25h-2.33c-.37 0-.66-.12-.87-.37-.21-.24-.32-.56-.32-.95V8.43c0-.39.11-.71.32-.95.21-.24.5-.37.87-.37h2.33c.28 0 .5.08.67.25.17.17.25.38.25.64 0 .26-.08.47-.25.64-.17.17-.39.25-.67.25h-1.59v1.92h1.59c.28 0 .5.08.67.25.17.17.25.38.25.64zm4.68 5.52c-.36.73-.93 1.09-1.72 1.09-.53 0-.96-.14-1.28-.43-.32-.29-.48-.68-.48-1.17V8.43c0-.49.16-.88.48-1.17.32-.29.75-.43 1.28-.43.79 0 1.36.36 1.72 1.09.19.38.28.92.28 1.63v4.9c0 .71-.09 1.25-.28 1.63z"/>
+              </svg>
+            </a>
           </div>
 
           <div className="hero-stats fade-in">
             <div className="stat-item">
+              <span className="stat-num">3K+</span>
+              <span className="stat-label">PyPI Downloads</span>
+            </div>
+            <div className="stat-item">
+              <span className="stat-num">200+</span>
+              <span className="stat-label">GitHub Stars</span>
+            </div>
+            <div className="stat-item">
+              <span className="stat-num">4</span>
+              <span className="stat-label">OSS Contributions</span>
+            </div>
+            <div className="stat-item">
               <span className="stat-num">9.05</span>
               <span className="stat-label">CGPA</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-num">9+</span>
-              <span className="stat-label">Projects Built</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-num">2</span>
-              <span className="stat-label">OSS Projects</span>
             </div>
           </div>
         </div>

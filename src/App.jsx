@@ -3,7 +3,9 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
+import Recognition from './components/Recognition';
 import Projects from './components/Projects';
+import OpenSource from './components/OpenSource';
 import Contact from './components/Contact';
 import PhysicsBackground from './components/PhysicsBackground';
 
@@ -29,24 +31,27 @@ export default function App() {
                   Building <span className="grad-text">intelligent</span> systems
                 </h2>
                 <p>
-                  I'm an IT Engineering graduate from Bhartiya Vidyapeeth University (CGPA: 9.05) with a deep interest in 
-                  artificial intelligence, agentic systems, and production software engineering.
+                  I'm an IT Engineering graduate from Bharati Vidyapeeth University (CGPA: 9.05) with a deep focus on 
+                  applied ML, LLM fine-tuning, agentic systems, and production inference.
                 </p>
                 <p>
-                  My work spans the full stack — from architecting multi-step agentic pipelines with custom Planner–Executor–Critic 
-                  loops and hybrid RAG memory, to fine-tuning 7B-parameter models with QLoRA and deploying ML systems on cloud infrastructure.
+                  Owner and maintainer of ScreenMind — an open-source local AI screen-memory tool with 3,000+ PyPI downloads 
+                  and 200+ GitHub stars. Invited speaker at GitHub Open Source Friday. Landing fixes across major LLM-infrastructure 
+                  repos (litellm, llama_index, instructor, camel).
                 </p>
                 <p>
-                  Currently at Cognizant as a Programmer Analyst, and actively building in the AI/ML space.
+                  Currently at Cognizant as a Programmer Analyst (AI Validation, Healthcare), and actively 
+                  authoring RL training tasks for frontier coding models as a contract AI training data specialist.
                 </p>
               </div>
               <div className="about-card">
                 <div className="about-items">
                   {[
-                    { icon: '🎓', label: 'Education', val: 'B.Tech IT, BVU Pune — 9.05 CGPA' },
-                    { icon: '📍', label: 'Location', val: 'Lucknow, Uttar Pradesh, India' },
+                    { icon: '🎓', label: 'Education', val: 'B.Tech IT, Bharati Vidyapeeth University — 9.05 CGPA' },
+                    { icon: '📍', label: 'Location', val: 'India' },
                     { icon: '💼', label: 'Current Role', val: 'Programmer Analyst @ Cognizant' },
-                    { icon: '🔭', label: 'Interests', val: 'Agentic AI, LLM Fine-Tuning, Systems Design' },
+                    { icon: '🧠', label: 'Contract', val: 'AI Training Data & Evaluation' },
+                    { icon: '🔭', label: 'Focus', val: 'LLM Fine-Tuning, Agentic AI, RAG, Open Source' },
                     { icon: '📬', label: 'Email', val: 'shekharayush56@gmail.com' },
                   ].map(item => (
                     <div className="about-item" key={item.label}>
@@ -64,12 +69,20 @@ export default function App() {
         </section>
 
         <Skills />
+        <Recognition />
         <Experience />
         <Projects />
+        <OpenSource />
         <Contact />
       </main>
 
       <footer className="footer">
+        <div className="footer-links">
+          <a href="https://github.com/ayushh0110" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://x.com/ayushh_ss" target="_blank" rel="noreferrer">X (Twitter)</a>
+          <a href="https://linkedin.com/in/ayushhss" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="mailto:shekharayush56@gmail.com">Email</a>
+        </div>
         <p>
           Designed & built by <span>Ayush Shekhar</span> · {new Date().getFullYear()}
         </p>

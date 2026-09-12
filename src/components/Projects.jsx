@@ -75,7 +75,7 @@ export default function Projects() {
               <div key={ri}>
                 <div className="projects-grid">
                   {row.map((p, ci) => (
-                    <div className="project-card visible" key={p.id} style={{ animationDelay: `${(ri * 2 + ci) * 0.08}s` }}>
+                    <div className="project-card" key={p.id}>
                       {p.featured && <span className="project-featured">★ Featured</span>}
                       <div className="project-card-top">
                         <div className="project-card-icon">{p.icon}</div>

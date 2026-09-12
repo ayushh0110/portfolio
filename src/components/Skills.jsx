@@ -4,32 +4,71 @@ const skills = [
   {
     icon: '🤖',
     title: 'AI / ML',
-    tags: ['LLMs', 'Agentic AI', 'RAG', 'Vector Search', 'NLP', 'Fine-Tuning', 'Transformers', 'Prompt Engineering'],
+    tags: ['LLMs', 'Agentic AI', 'RAG', 'Vector Search', 'NLP', 'Fine-Tuning', 'Transformers', 'Prompt Engineering', 'Tool/Function Calling', 'Model Evaluation'],
   },
   {
     icon: '🧪',
     title: 'ML Frameworks',
-    tags: ['PyTorch', 'PEFT', 'TRL', 'bitsandbytes', 'FAISS', 'sentence-transformers', 'Weights & Biases'],
+    tags: ['PyTorch', 'PEFT', 'TRL', 'bitsandbytes', 'FAISS', 'sentence-transformers', 'llama.cpp', 'LangChain', 'Weights & Biases'],
   },
   {
     icon: '🐍',
     title: 'Languages',
-    tags: ['Python', 'JavaScript', 'TypeScript', 'Java', 'SQL', 'C', 'C++'],
+    tags: ['Python', 'JavaScript', 'TypeScript', 'SQL', 'Java', 'C', 'C++'],
   },
   {
     icon: '⚙️',
     title: 'Frameworks & APIs',
-    tags: ['FastAPI', 'React', 'Flask', 'Streamlit', 'Gradio', 'HuggingFace', 'Groq API', 'Gemini API'],
+    tags: ['FastAPI', 'React', 'Next.js', 'Flask', 'Streamlit', 'Gradio', 'HuggingFace', 'Groq API', 'Gemini API'],
   },
   {
     icon: '☁️',
     title: 'Cloud & DevOps',
-    tags: ['Docker', 'Kubernetes', 'AWS', 'Vercel', 'HuggingFace Spaces', 'Git', 'CI/CD'],
+    tags: ['Docker', 'Kubernetes', 'AWS', 'GCP', 'Vercel', 'HuggingFace Spaces', 'Git', 'CI/CD'],
   },
   {
     icon: '📊',
     title: 'Data & Evaluation',
     tags: ['scikit-learn', 'NumPy', 'Pandas', 'Matplotlib', 'Ablation Studies', 'pytest'],
+  },
+];
+
+const certifications = [
+  {
+    name: 'Claude Certified Architect — Foundations',
+    issuer: 'Anthropic',
+    date: 'Jul 2026',
+    url: 'https://www.credly.com/badges/59a0efb7-1478-4f28-9ae0-64048df352d4/linked_in_profile',
+  },
+  {
+    name: 'AWS Cloud Technical Essentials',
+    issuer: 'Coursera',
+    date: 'Apr 2024',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/KEUMR4SSUR6V',
+  },
+  {
+    name: 'Google Cloud Fundamentals: Core Infrastructure',
+    issuer: 'Coursera',
+    date: 'Sep 2022',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/VZ3JG93MSGZM',
+  },
+  {
+    name: 'Cloud Computing',
+    issuer: 'NPTEL (IIT Kharagpur)',
+    date: 'Apr 2023',
+    url: 'https://archive.nptel.ac.in/content/noc/NOC23/SEM1/Ecertificates/106/noc23-cs42/Course/NPTEL23CS42S5448330904269776.jpg',
+  },
+  {
+    name: 'Crash Course on Python',
+    issuer: 'Coursera',
+    date: 'Aug 2023',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/U8536KZU9XCS',
+  },
+  {
+    name: 'React Basics',
+    issuer: 'Coursera',
+    date: 'Jun 2023',
+    url: 'https://www.coursera.org/account/accomplishments/certificate/WWKKQS4J5PQR',
   },
 ];
 
@@ -56,6 +95,28 @@ export default function Skills() {
               </div>
             </div>
           ))}
+
+          {/* Certifications card */}
+          <div className="skill-card visible" style={{ animationDelay: `${skills.length * 0.08}s` }}>
+            <div className="skill-card-header">
+              <span className="skill-icon">📜</span>
+              <span className="skill-title">Certifications</span>
+            </div>
+            <div className="cert-list">
+              {certifications.map(c => (
+                <a
+                  key={c.name}
+                  href={c.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cert-item"
+                >
+                  <span className="cert-name">{c.name}</span>
+                  <span className="cert-meta">{c.issuer} · {c.date}</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

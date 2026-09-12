@@ -5,10 +5,10 @@ export function ScreenMindDeepDive() {
         <div className="dd-section-label">System Architecture</div>
         <div className="dd-arch-flow">
           {[
-            { icon: '📸', name: 'Capture Worker', desc: 'Cross-platform screenshots via MSS (Windows/Linux) with configurable intervals, idle detection, app exclusion lists. pHash-based deduplication skips near-identical frames' },
-            { icon: '🔍', name: 'OCR + Layout', desc: 'EasyOCR extracts text with dark-theme preprocessing (A/B tested). Layout Analyzer classifies OCR boxes into Gemma-detected regions (sidebar, chat, toolbar) using coordinate parsing' },
-            { icon: '🧠', name: 'Gemma 4 Analysis', desc: '3 analysis modes: Accurate (~76s, merged thinking), Balanced (~40-50s, thinking enabled), Fast (~12s, no-thinking prefill trick). JSON repair pipeline + regex fallback for malformed LLM output' },
-            { icon: '💬', name: 'Chat Agent + MCP', desc: 'Agent-style chat with 3 modes: FTS5+semantic hybrid retrieval, vision (multimodal screenshot analysis), and casual. MCP server exposes 6 tools for Claude Desktop integration' },
+            { icon: '📸', name: 'Capture Worker', desc: 'Cross-platform screenshots via MSS (Windows/Linux) with configurable intervals, idle detection, app exclusion lists. pHash-based deduplication skips near-identical frames. Parallel dev_context + embedding pipeline for ~2-3s savings' },
+            { icon: '🧠', name: 'Model Hub + Analysis', desc: 'Multi-model support: Gemma 4 E2B (2B), E4B (4B), 12B with per-variant download/switch/delete (Q4_0, Q8_0, BF16). 3 analysis modes: Accurate, Balanced, Fast. External llama-server detection and adoption' },
+            { icon: '💬', name: 'Chat Agent + MCP', desc: 'Agent-style chat with 3 modes: FTS5+semantic hybrid retrieval, vision (multimodal screenshot analysis), and casual. MCP server exposes 8 tools. Python SDK for agent scripting. Daily summary with prompt budgeting' },
+            { icon: '🔗', name: 'Integrations', desc: 'Webhook v3 with named profiles, persistent delivery log (SQLite), Discord support, LLM retry with temperature escalation. Obsidian/Notion sync. CI/CD auto-publish to PyPI via trusted publishing' },
           ].map((n, i) => (
             <div className="dd-arch-node" key={n.name}>
               <div className="dd-arch-icon">{n.icon}</div>
@@ -25,7 +25,7 @@ export function ScreenMindDeepDive() {
         <div className="dd-metrics">
           {[
             { val: '3', label: 'Analysis modes (accurate/balanced/fast)', color: '#22d3ee' },
-            { val: '6', label: 'MCP tools for Claude Desktop', color: '#8b5cf6' },
+            { val: '8', label: 'MCP tools for Claude/Cursor/VS Code', color: '#8b5cf6' },
             { val: '17', label: 'API route modules', color: '#34d399' },
             { val: '0', label: 'Cloud API calls for analysis', color: '#f59e0b' },
             { val: '581', label: 'Lines — Agent Runner', color: '#22d3ee' },
@@ -42,7 +42,7 @@ export function ScreenMindDeepDive() {
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">Chat Agent — Conversational AI with Timeline Access (460 lines)</div>
+        <div className="dd-section-label">Chat Agent — Conversational AI with Timeline Access</div>
         <div className="dd-eng-grid">
           {[
             { icon: '🎯', title: '3-Mode Router', desc: 'Inverted intent detection: defaults to timeline mode, skips ONLY for obvious chitchat (greetings, jokes). FTS5 probe is the real gatekeeper — if no keyword matches, falls to casual chat' },
@@ -62,7 +62,7 @@ export function ScreenMindDeepDive() {
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">Gemma 4 Analyzer — 3 Analysis Modes (592 lines)</div>
+        <div className="dd-section-label">Gemma 4 Analyzer — 3 Analysis Modes</div>
         <div className="dd-ablation">
           <div className="dd-abl-header">
             <div className="dd-abl-cell dd-abl-corner">Mode</div>
@@ -87,7 +87,7 @@ export function ScreenMindDeepDive() {
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">Layout Detection + OCR Text Organization (485 lines)</div>
+        <div className="dd-section-label">Layout Detection + OCR Text Organization</div>
         <div className="dd-pipeline">
           {[
             { step: '01', icon: '📸', name: 'OCR Preprocessing', desc: 'Dark-theme aware: auto-invert for screens with <100 avg brightness. 1920px upscale, SHARPEN filter, 1.5× contrast boost. A/B tested across 5 rounds, 7 strategies — detection confidence 0.04 → 0.54', color: '#8b5cf6' },
@@ -124,12 +124,12 @@ export function ScreenMindDeepDive() {
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">MCP Server + SDK — External Integration (485 + 410 lines)</div>
+        <div className="dd-section-label">MCP Server + SDK + Meeting Transcription (485 + 410 lines)</div>
         <div className="dd-memory">
           <div className="dd-mem-block">
             <div className="dd-mem-title">🔌 MCP Server (Model Context Protocol)</div>
             <ul className="dd-mem-list">
-              <li>6 tools: search_screenshots, get_recent_context, get_timeline, get_daily_summary, get_app_usage, take_screenshot</li>
+              <li>8 tools: search_screenshots, get_recent_context, get_timeline, get_daily_summary, get_app_usage, take_screenshot, search_audio, get_stats</li>
               <li>stdio transport for Claude Desktop / Cursor / VS Code (Cline/Continue)</li>
               <li>stdout→stderr redirect to prevent print() from corrupting MCP protocol</li>
               <li>Hybrid search: FTS5 keyword + MiniLM semantic re-ranking</li>
