@@ -40,7 +40,7 @@ function createParticle(w, h, label, index) {
     mass: radius * radius,                         // area-proportional
     label,
     color,
-    alpha: 0.12 + Math.random() * 0.08,           // subtle transparency
+    alpha: 0.08 + Math.random() * 0.06,           // subtle transparency
   };
 }
 
@@ -209,10 +209,11 @@ export default function PhysicsBackground() {
 
         // — Label text
         const fontSize = Math.max(9, p.radius * 0.32);
-        ctx.font = `500 ${fontSize}px 'Outfit', sans-serif`;
+        ctx.font = `400 ${fontSize}px 'Outfit', sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = `rgba(${r},${g},${b},${p.alpha * 3 + 0.15})`;
+        // Faint on purpose: labels are decoration and must not read as page text
+        ctx.fillStyle = `rgba(${r},${g},${b},${p.alpha + 0.1})`;
         ctx.fillText(p.label, p.pos.x, p.pos.y);
       }
 
