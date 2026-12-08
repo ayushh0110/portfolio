@@ -5,7 +5,25 @@ const contributions = [
   {
     repo: 'litellm',
     org: 'BerriAI',
-    stars: '58k',
+    stars: '65k',
+    pr: '#41127',
+    prUrl: 'https://github.com/BerriAI/litellm/pull/41127',
+    issueUrl: 'https://github.com/BerriAI/litellm/issues/40404',
+    title: 'feat(router): mid-stream fallback continuation for chat completions',
+    tags: ['Router', 'Streaming', 'Fallbacks'],
+    overview: `When a streaming chat completion was cut, stalled or broken mid-answer, litellm's router never reached the configured fallback: the caller was left with a truncated answer and an error (Issue #40404). This PR added an opt-in router setting, enable_mid_stream_fallback_continuation, so the fallback model finishes the answer in the same stream.
+
+A prefill-capable fallback receives the partial answer as an assistant prefill; the join drops any text the fallback echoes back and keeps a single id, created and role, so the client sees one continuous stream ending in data: [DONE] instead of an error. Output limits are passed on minus the tokens already sent, post-call rules check the joined text, and spend counts each cut call at its own deployment's price, so budgets stay correct after any number of breaks.
+
+The hard part was every case where continuing would be wrong. No continuation after a content-filter stop (a backup must never finish a filtered answer), merged reasoning, a request ending in the caller's own assistant turn, an output guardrail that would only see the backup's half, or a fallback that overrides request parameters the prefill relies on. Claude on Bedrock Converse and Databricks were taught to accept the prefill, and models that no longer support prefill stopped claiming it. Each design decision and its rejected alternative was documented in the PR. 39 commits, +3,211/−97 lines across 25 files, merged by mateo-berri (BerriAI) after 66 review comments.`,
+    stats: { commits: 39, additions: 3211, deletions: 97, files: 25, reviews: 66, comments: 59 },
+    mergedBy: 'mateo-berri',
+    dateRange: 'Sep 14 – Oct 16, 2026',
+  },
+  {
+    repo: 'litellm',
+    org: 'BerriAI',
+    stars: '65k',
     pr: '#26650',
     prUrl: 'https://github.com/BerriAI/litellm/pull/26650',
     issueUrl: 'https://github.com/BerriAI/litellm/issues/26212',
@@ -23,7 +41,7 @@ The PR also cleaned up filter stats to report MCP-only counts (so the x-litellm-
   {
     repo: 'llama_index',
     org: 'run-llama',
-    stars: '52k',
+    stars: '53k',
     pr: '#21580',
     prUrl: 'https://github.com/run-llama/llama_index/pull/21580',
     issueUrl: 'https://github.com/run-llama/llama_index/issues/21579',
@@ -41,7 +59,7 @@ The Dosu bot had suggested parsing only at the contentBlockStop event, but the c
   {
     repo: 'instructor',
     org: '567-labs',
-    stars: '13k',
+    stars: '14k',
     pr: '#2299',
     prUrl: 'https://github.com/567-labs/instructor/pull/2299',
     issueUrl: 'https://github.com/567-labs/instructor/issues/2291',
@@ -59,7 +77,7 @@ The fix added a generic on_event callback parameter threaded through the full pi
   {
     repo: 'camel',
     org: 'camel-ai',
-    stars: '17k',
+    stars: '18k',
     pr: '#4130',
     prUrl: 'https://github.com/camel-ai/camel/pull/4130',
     issueUrl: 'https://github.com/camel-ai/camel/issues/4038',
@@ -74,6 +92,24 @@ require_approval=None is the default, preserving existing automated workflows. S
     mergedBy: 'fengju0213',
     dateRange: 'Jun 24 – Sep 7, 2026',
   },
+  {
+    repo: 'polars',
+    org: 'pola-rs',
+    stars: '41k',
+    pr: '#29273',
+    prUrl: 'https://github.com/pola-rs/polars/pull/29273',
+    issueUrl: 'https://github.com/pola-rs/polars/issues/29253',
+    title: 'fix(python): apply schema_overrides in read_database for Arrow-based drivers',
+    tags: ['Data Engineering', 'Regression Fix', 'Arrow'],
+    overview: `read_database silently ignored schema_overrides when reading through Arrow-based drivers — ADBC, Snowflake, Databricks, arrow-odbc, turbodbc (Issue #29253). It was a regression from an earlier refactor (#28442).
+
+Root cause: _fetch_arrow() always yields pyarrow Tables or RecordBatches, never DataFrames, so an isinstance(batch, DataFrame) check was always false and the fallback DataFrame(batch) path ran — dropping the user's overrides on the floor without any error.
+
+The fix applies _apply_overrides on that branch too, without reverting to from_arrow, which preserves the intent of the earlier refactor. Added a parametrized regression test (4 cases covering Snowflake and Databricks, single fetch and iter_batches). Merged by alexander-beedie (Polars maintainer). 2 commits, +46/−1 lines, 2 files changed.`,
+    stats: { commits: 2, additions: 46, deletions: 1, files: 2, reviews: 0, comments: 2 },
+    mergedBy: 'alexander-beedie',
+    dateRange: 'Sep 12 – Sep 18, 2026',
+  },
 ];
 
 export default function OpenSource() {
@@ -86,7 +122,7 @@ export default function OpenSource() {
         <p className="section-label">Giving back to the community</p>
         <h2 className="section-title">Major Open Source <span className="grad-text">Contributions</span></h2>
         <p className="section-subtitle">
-          Landing fixes across major LLM-infrastructure repositories — litellm, llama_index, instructor, and camel.
+          Merged features and fixes in major LLM-infrastructure and data repositories — litellm, llama_index, instructor, camel and polars.
         </p>
 
         <div className="oss-grid">

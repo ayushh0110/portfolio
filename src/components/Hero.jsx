@@ -1,3 +1,5 @@
+import { RESUME_URL } from '../data/links';
+
 export default function Hero() {
   return (
     <section id="hero" className="hero">
@@ -12,10 +14,18 @@ export default function Hero() {
             <span className="grad-text">Ayush Shekhar</span>
           </h1>
 
+          <p className="hero-role fade-in">
+            Applied ML / LLM Engineer · Fine-Tuning · Agentic Systems · Model Debugging &amp; Repair · Production Inference
+          </p>
+
           <p className="hero-sub fade-in">
-            Applied ML / LLM Engineer — Fine-Tuning · Agentic Systems · RAG · Production Inference.
-            Creator of ScreenMind (3,000+ installs, 200+ stars). Landing fixes across major
-            LLM-infrastructure repos. Building tools that ship.
+            LLM engineer who ships. Creator and maintainer of ScreenMind, an open-source local multimodal AI
+            tool (6,500+ downloads, 250+ stars) featured on GitHub&apos;s Open Source Friday. Merged features
+            and fixes in major LLM infrastructure (litellm, llama_index, instructor). Building and experimenting
+            on weight-space programming. Built WSR, which triages why an open-weight model breaks and then
+            repairs it through weight surgery.
+            Authors RL tasks that current frontier coding agents still fail. Seeking applied ML / LLM
+            engineering roles.
           </p>
 
           <div className="hero-actions fade-in">
@@ -23,6 +33,12 @@ export default function Hero() {
               View Projects
               <span>↓</span>
             </a>
+            {RESUME_URL && (
+              <a href={RESUME_URL} target="_blank" rel="noreferrer" className="btn-outline">
+                Resume
+                <span>↗</span>
+              </a>
+            )}
             <a
               href="mailto:shekharayush56@gmail.com"
               className="btn-outline"
@@ -100,16 +116,16 @@ export default function Hero() {
 
           <div className="hero-stats fade-in">
             <div className="stat-item">
-              <span className="stat-num">3K+</span>
+              <span className="stat-num">7.5K+</span>
               <span className="stat-label">PyPI Downloads</span>
             </div>
             <div className="stat-item">
-              <span className="stat-num">200+</span>
+              <span className="stat-num">250+</span>
               <span className="stat-label">GitHub Stars</span>
             </div>
             <div className="stat-item">
-              <span className="stat-num">4</span>
-              <span className="stat-label">OSS Contributions</span>
+              <span className="stat-num">6</span>
+              <span className="stat-label">Merged OSS PRs</span>
             </div>
             <div className="stat-item">
               <span className="stat-num">9.05</span>

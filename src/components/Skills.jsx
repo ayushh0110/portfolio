@@ -4,12 +4,12 @@ const skills = [
   {
     icon: '🤖',
     title: 'AI / ML',
-    tags: ['LLMs', 'Agentic AI', 'RAG', 'Vector Search', 'NLP', 'Fine-Tuning', 'Transformers', 'Prompt Engineering', 'Tool/Function Calling', 'Model Evaluation'],
+    tags: ['LLMs', 'Agentic AI', 'Fine-Tuning (LoRA/QLoRA)', 'Weight-Space Programming', 'Interpretability', 'Activation Steering', 'RAG', 'Tool/Function Calling', 'Model Evaluation', 'Transformers'],
   },
   {
     icon: '🧪',
     title: 'ML Frameworks',
-    tags: ['PyTorch', 'PEFT', 'TRL', 'bitsandbytes', 'FAISS', 'sentence-transformers', 'llama.cpp', 'LangChain', 'Weights & Biases'],
+    tags: ['PyTorch', 'HuggingFace Transformers', 'PEFT', 'TRL', 'bitsandbytes', 'llama.cpp', 'GGUF', 'FAISS', 'sentence-transformers', 'LangChain', 'Weights & Biases'],
   },
   {
     icon: '🐍',
@@ -81,7 +81,7 @@ export default function Skills() {
         <p className="section-label">What I work with</p>
         <h2 className="section-title">Technical <span className="grad-text">Skills</span></h2>
         <p className="section-subtitle">
-          A curated stack built through real project experience — from autonomous agent pipelines to production cloud deployments.
+          A curated stack built through real project experience — from agentic systems and model repair to production cloud deployments.
         </p>
         <div className="skills-grid">
           {skills.map((s, i) => (

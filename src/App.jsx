@@ -32,12 +32,13 @@ export default function App() {
                 </h2>
                 <p>
                   I'm an IT Engineering graduate from Bharati Vidyapeeth University (CGPA: 9.05) with a deep focus on 
-                  applied ML, LLM fine-tuning, agentic systems, and production inference.
+                  applied ML, LLM fine-tuning, agentic systems, model debugging and repair, and production inference.
                 </p>
                 <p>
-                  Owner and maintainer of ScreenMind — an open-source local AI screen-memory tool with 3,000+ PyPI downloads 
-                  and 200+ GitHub stars. Invited speaker at GitHub Open Source Friday. Landing fixes across major LLM-infrastructure 
-                  repos (litellm, llama_index, instructor, camel).
+                  Owner and maintainer of ScreenMind — an open-source local AI screen-memory tool with 6,500+ PyPI downloads
+                  and 250+ GitHub stars, demoed live on GitHub Open Source Friday. Built WSR, a debugger that finds out why an
+                  open-weight model fails and repairs it in weight space, written up as a first-author preprint. Merged
+                  contributions to litellm, llama_index, instructor, camel and polars.
                 </p>
                 <p>
                   Currently at Cognizant as a Programmer Analyst (AI Validation, Healthcare), and actively 
@@ -48,10 +49,10 @@ export default function App() {
                 <div className="about-items">
                   {[
                     { icon: '🎓', label: 'Education', val: 'B.Tech IT, Bharati Vidyapeeth University — 9.05 CGPA' },
-                    { icon: '📍', label: 'Location', val: 'India' },
+                    { icon: '📍', label: 'Location', val: 'Pune, India (open to remote & relocation)' },
                     { icon: '💼', label: 'Current Role', val: 'Programmer Analyst @ Cognizant' },
                     { icon: '🧠', label: 'Contract', val: 'AI Training Data & Evaluation' },
-                    { icon: '🔭', label: 'Focus', val: 'LLM Fine-Tuning, Agentic AI, RAG, Open Source' },
+                    { icon: '🔭', label: 'Focus', val: 'LLM Fine-Tuning, Agentic AI, Interpretability & Model Repair' },
                     { icon: '📬', label: 'Email', val: 'shekharayush56@gmail.com' },
                   ].map(item => (
                     <div className="about-item" key={item.label}>

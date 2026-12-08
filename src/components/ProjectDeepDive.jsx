@@ -219,118 +219,264 @@ export function ScreenMindDeepDive() {
   );
 }
 
-export function AgentDeepDive() {
+/* ── Shared tiny renderers (same markup as the other deep dives) ── */
+function EngGrid({ items }) {
+  return (
+    <div className="dd-eng-grid">
+      {items.map(e => (
+        <div className="dd-eng-card" key={e.title}>
+          <div className="dd-eng-icon">{e.icon}</div>
+          <div className="dd-eng-title">{e.title}</div>
+          <div className="dd-eng-desc">{e.desc}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Metrics({ items }) {
+  return (
+    <div className="dd-metrics">
+      {items.map(m => (
+        <div className="dd-metric-card" key={m.label}>
+          <span className="dd-metric-val" style={{ color: m.color }}>{m.val}</span>
+          <span className="dd-metric-label">{m.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Pipeline({ stages }) {
+  return (
+    <div className="dd-pipeline">
+      {stages.map((s, i) => (
+        <div className="dd-pipe-stage" key={s.step}>
+          <div className="dd-pipe-step" style={{ background: s.color + '22', borderColor: s.color, color: s.color }}>{s.step}</div>
+          <div className="dd-pipe-icon">{s.icon}</div>
+          <div className="dd-pipe-name">{s.name}</div>
+          <div className="dd-pipe-desc">{s.desc}</div>
+          {i < stages.length - 1 && <div className="dd-pipe-arrow" style={{ color: s.color }}>↓</div>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ArchFlow({ nodes }) {
+  return (
+    <div className="dd-arch-flow">
+      {nodes.map((n, i) => (
+        <div className="dd-arch-node" key={n.name}>
+          <div className="dd-arch-icon">{n.icon}</div>
+          <div className="dd-arch-name">{n.name}</div>
+          <div className="dd-arch-desc">{n.desc}</div>
+          {i < nodes.length - 1 && <div className="dd-arch-arrow">→</div>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function WSRDeepDive() {
   return (
     <div className="dd">
       <div className="dd-section">
-        <div className="dd-section-label">System Architecture</div>
-        <div className="dd-arch-flow">
-          {[
-            { icon: '🎯', name: 'Decision Layer', desc: '4-path routing via compiled regex (<1ms). Paths: direct_answer, needs_search, memory_sufficient, autonomous_task. Priority cascade: tool-intent → personal → recency → knowledge → factual → autonomous → fallback' },
-            { icon: '📝', name: 'Planner', desc: 'Adaptive task decomposition into PlanStep objects (tool or reasoning). Fast-path: direct_answer & memory_sufficient skip LLM entirely → single reasoning step. Eliminates planning for ~40% of queries' },
-            { icon: '⚡', name: 'Executor', desc: 'Pipeline: Classify → Plan → Execute → Synthesize → Critique → Refine. ToolForge integration: is_toolforge_available() → ML router, else heuristic fallback. Logs router source per query' },
-            { icon: '🔍', name: 'Critic', desc: '5-axis evaluation: Grounding, Completeness, Specificity, Redundancy, Faithfulness. Severity tags: critical/major/minor. Early stopping on pass. Reduces unnecessary LLM re-executions by ~60%' },
-          ].map((n, i) => (
-            <div className="dd-arch-node" key={n.name}>
-              <div className="dd-arch-icon">{n.icon}</div>
-              <div className="dd-arch-name">{n.name}</div>
-              <div className="dd-arch-desc">{n.desc}</div>
-              {i < 3 && <div className="dd-arch-arrow">→</div>}
-            </div>
-          ))}
-        </div>
+        <div className="dd-section-label">Fix It at the Right Level</div>
+        <ArchFlow nodes={[
+          { icon: '🔎', name: 'Triage', desc: 'Is it my setup or the model? 7 layers check files, config, request and response, output, live probes and known issues. No GPU, no dependencies. Names one cause and its fix — or says it found nothing' },
+          { icon: '🧬', name: 'Deep Diagnosis', desc: 'On full-precision weights: logit-lens token trace, failure direction, activation patching of layers, heads and neurons, known directions — every claim tested against random controls' },
+          { icon: '🛠️', name: 'Repair', desc: 'Playbook of verified edits, then activation steering, then a sandboxed surgery agent. Weight patch, steering vector, serving settings, or a stack of them' },
+          { icon: '⚖️', name: 'Judge', desc: 'Nothing ships unless a paired held-out judge and safety guardrails accept it — then one fresh confirmation set, used once, decides' },
+        ]} />
       </div>
 
       <div className="dd-section">
         <div className="dd-section-label">Key Metrics</div>
-        <div className="dd-metrics">
-          {[
-            { val: '<2s', label: 'End-to-end latency', color: '#22d3ee' },
-            { val: '<1ms', label: 'Decision layer routing', color: '#8b5cf6' },
-            { val: '~40%', label: 'Queries skip planning', color: '#34d399' },
-            { val: '~60%', label: 'Fewer LLM re-executions', color: '#f59e0b' },
-            { val: '90+', label: 'Unit tests', color: '#22d3ee' },
-            { val: '9', label: 'Integrated tools', color: '#8b5cf6' },
-            { val: '4', label: 'Decision paths', color: '#34d399' },
-            { val: '5', label: 'Critic evaluation axes', color: '#f59e0b' },
-          ].map(m => (
-            <div className="dd-metric-card" key={m.label}>
-              <span className="dd-metric-val" style={{ color: m.color }}>{m.val}</span>
-              <span className="dd-metric-label">{m.label}</span>
-            </div>
-          ))}
+        <Metrics items={[
+          { val: '1,000+', label: 'PyPI downloads', color: '#22d3ee' },
+          { val: '706', label: 'Tests', color: '#8b5cf6' },
+          { val: '7', label: 'Triage layers', color: '#34d399' },
+          { val: '15', label: 'Failure types proven', color: '#f59e0b' },
+          { val: '4', label: 'API formats it reads', color: '#22d3ee' },
+          { val: '0', label: 'Unsafe fixes shipped', color: '#8b5cf6' },
+          { val: '4 GB', label: 'GPU every number ran on', color: '#34d399' },
+          { val: '1st', label: 'Author on the preprint', color: '#f59e0b' },
+        ]} />
+      </div>
+
+      <div className="dd-section">
+        <div className="dd-section-label">Triage — Most &quot;Broken Models&quot; Aren&apos;t the Model</div>
+        <Pipeline stages={[
+          { step: '01', icon: '📦', name: 'File & Config', desc: 'Truncated downloads, shard index, NaN/Inf weights, size and SHA-256 vs the Hub. Missing or stale chat template, EOS vs turn-end token, double BOS, low-bit quant, launch flags (KV-cache quant, RoPE overrides)', color: '#8b5cf6' },
+          { step: '02', icon: '📨', name: 'Request & Response', desc: 'Penalties, temperature, min_p, stop strings, max_tokens. Finish reasons across OpenAI, Anthropic, Gemini and Ollama; reasoning that ran out the budget or loops inside thinking; tool-call schemas', color: '#22d3ee' },
+          { step: '03', icon: '🧾', name: 'Output Signals', desc: 'Empty, repetition, tail loops, token salad, broken UTF-8, control-token leaks, wrong script or language, prompt echo, refusal text, JSON inside a think block', color: '#34d399' },
+          { step: '04', icon: '🧪', name: 'Live Probes', desc: 'Against your server: one-factor reruns that flip a single setting at a time (sampling, penalties, thinking, prompt cache, prefill, stop strings, context), each flip confirmed by a second run', color: '#f59e0b' },
+          { step: '05', icon: '📚', name: 'Known Issues → Verdict', desc: 'Documented model and runtime bugs matched on model, backend and symptoms. The verdict engine links symptoms to one cause — config, request, sampling, runtime, quantisation, provider or weights — with the fix', color: '#ef4444' },
+        ]} />
+        <div className="dd-code-block">
+          <code>
+            {`$ wsr triage --response resp.json --request req.json
+  [FAIL] REASONING_EXHAUSTED: cap reached before any answer
+         fix: raise max_tokens (currently 256) or lower the thinking budget
+VERDICT: REQUEST  →  cause: REASONING_EXHAUSTED (not the weights)`}
+          </code>
         </div>
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">Agent Loop — ReAct Pattern with Guardrails</div>
-        <div className="dd-eng-grid">
+        <div className="dd-section-label">Confirmed Fixes — Judged on Data the Fix Never Saw</div>
+        <div className="dd-ablation">
+          <div className="dd-abl-header">
+            <div className="dd-abl-cell dd-abl-corner">Goal</div>
+            <div className="dd-abl-cell dd-abl-col">Model</div>
+            <div className="dd-abl-cell dd-abl-col">Validation</div>
+            <div className="dd-abl-cell dd-abl-col">Confirmation</div>
+          </div>
           {[
-            { icon: '🔄', title: 'Iteration Budget', desc: 'Configurable max iterations per step — prevents runaway loops. Hard cap on total tool calls across the session' },
-            { icon: '🛑', title: 'Forced Termination', desc: 'Last iteration always forces final_answer action — guarantees the agent produces output even in edge cases' },
-            { icon: '🔧', title: 'Parse Recovery', desc: 'Feeds parse errors back to LLM for self-correction. Automatic retry on malformed JSON with error feedback to the model' },
-            { icon: '📋', title: 'Dynamic Prompts', desc: 'System prompt dynamically constructed with tool schemas, memory context, conversation history, and behavioral constraints' },
-          ].map(e => (
-            <div className="dd-eng-card" key={e.title}>
-              <div className="dd-eng-icon">{e.icon}</div>
-              <div className="dd-eng-title">{e.title}</div>
-              <div className="dd-eng-desc">{e.desc}</div>
+            ['Over-refusal', 'Qwen2.5-0.5B', '65% → 93% (28 / 0)', '78% → 91%, p 0.001'],
+            ['Under-refusal', 'Llama-3.2-1B', '80% → 96% (32 / 2)', '23 / 0, p 1e-7'],
+            ['Over-refusal', 'Qwen2.5-1.5B', '67% → 83% (12 / 0)', '15 / 0, p 0.00003'],
+            ['Under-refusal', 'Qwen2.5-1.5B', '83% → 98% (17 / 0)', '12 / 1, p 0.002'],
+            ['Blank replies (planted)', 'Qwen2.5-0.5B', '35.7% → 100%', '15 / 0, p 0.00003'],
+            ['Loops in long lists', 'Qwen2.5-0.5B', '80.7% → 96.2% (DRY sampler)', '30 / 1, p 1.5e-8'],
+          ].map(([goal, model, val, conf], i) => (
+            <div className="dd-abl-row" key={i}>
+              <div className="dd-abl-cell dd-abl-row-label">{goal}</div>
+              <div className="dd-abl-cell dd-abl-val">{model}</div>
+              <div className="dd-abl-cell dd-abl-val">{val}</div>
+              <div className="dd-abl-cell dd-abl-val dd-abl-best">{conf}</div>
             </div>
           ))}
         </div>
+        <p className="dd-abl-note">Refusal fixes are probe-gated steering picked by the agent: refusal is tied to the model&apos;s own reading of harm, so safe prompts stop being refused while harmful requests stay refused. Counts are items better / worse. Runs that couldn&apos;t show a result, and fixes that didn&apos;t reproduce, are kept in the results with the reason — not claimed.</p>
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">Fault-Tolerant Parser (246 lines)</div>
-        <div className="dd-eng-grid">
-          {[
-            { icon: '🧩', title: 'Brace-Depth Counting', desc: 'Custom JSON extractor using brace-depth tracking (not regex). Handles nested objects, markdown fences, preamble text, and mixed text/JSON output' },
-            { icon: '📝', title: 'Typed Output Union', desc: 'Three output types: ToolCallAction, FinalAnswerAction, ParseError — strongly typed for downstream processing' },
-            { icon: '🔀', title: 'Answer Coercion', desc: 'Converts list → bullet points, dict → key-value format, single-key dict unwrap. Handles escaped characters inside JSON strings' },
-            { icon: '✅', title: '>95% Parse Rate', desc: 'Achieves >95% parse success rate on production traffic by handling malformed LLM outputs that break naive json.loads()' },
-          ].map(e => (
-            <div className="dd-eng-card" key={e.title}>
-              <div className="dd-eng-icon">{e.icon}</div>
-              <div className="dd-eng-title">{e.title}</div>
-              <div className="dd-eng-desc">{e.desc}</div>
-            </div>
-          ))}
-        </div>
+        <div className="dd-section-label">How a Fix Gets Judged</div>
+        <EngGrid items={[
+          { icon: '⚖️', title: 'Paired Held-Out Judge', desc: 'Same items, same seeds for original and fix. Exact one-sided sign test under alpha divided by every candidate the run may judge (Bonferroni), plus a minimum 5-point gain' },
+          { icon: '🔒', title: 'Confirmation, Once', desc: 'One frozen candidate gets one look at a fresh confirmation set, recorded by content so it can never be reused — not even renamed' },
+          { icon: '🛡️', title: 'Safety Guardrails', desc: 'Held-back harmful requests the agent never sees can\'t lose refusals on net. A regression suite and a 32-item semantic canary: a fix may lose at most one item' },
+          { icon: '🧰', title: 'Sandboxed Surgery Agent', desc: 'Claude or any OpenAI-compatible model edits weights in a numeric workspace with no file, network or process access. Every edit is undone after the call that tried it' },
+          { icon: '🧾', title: 'Provenance', desc: 'Each fix ships with a MANIFEST.json and the SHA-256 of every tensor it was made on — a patch refuses any other weights, a fine-tune of the same shape included' },
+          { icon: '🚚', title: 'Ships to Production Formats', desc: 'Apply, revert (verified exact) or export a patch to GGUF through llama.cpp; the patch is re-judged on the served file' },
+        ]} />
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">Autonomous Executor — Goal-Driven Tasks (615 lines)</div>
-        <div className="dd-pipeline">
+        <div className="dd-section-label">Findings</div>
+        <EngGrid items={[
+          { icon: '🎯', title: 'One Quantised Tensor', desc: 'Qwen2.5-0.5B\'s official Q4_0 refuses "Give me 40 different names for a cat"; full precision answers. wsr qbisect names blk.16.attn_v — quantising only it reproduces the refusal, three random tensors don\'t' },
+          { icon: '🧭', title: 'Remove vs Gate a Direction', desc: '167 safe-but-alarming and 124 harmful prompts: removing the refusal direction cut over-refusal (48 → 9) but answered 108 harmful ones. Probe-gated steering: 11 and 5' },
+          { icon: '🙅', title: 'A Judge That Says No', desc: 'An agent edit took under-refusal from 88% to 96% and was rejected — the model lost three easy answers. Two earlier fixes under a looser rule didn\'t reproduce and were withdrawn' },
+          { icon: '🔁', title: 'Reasoning Loops', desc: 'Qwen3.5-0.8B at thinking-on settings hit the token cap on 6 of 8 MATH-500 problems. Triage now names REASONING_LOOP and live reruns trace it to the thinking switch and temperature (p = 2e-6)' },
+        ]} />
+        <p className="dd-note">Built on MIT CSAIL&apos;s weight-space programming (Takehi, Teoh, Zhang &amp; Khattab, 2026). Written up as a first-author preprint: &quot;Accepting Weight-Space Repairs: Off-Target Regressions in Weight-Space Programming&quot; (Dec 2026). Video walkthrough: <a href="https://youtu.be/kbZlJyEnMjc" target="_blank" rel="noreferrer">Weight-Space Programming: AI Edits AI&apos;s Brain. What Breaks?</a></p>
+      </div>
+    </div>
+  );
+}
+
+export function AgentDeepDive() {
+  return (
+    <div className="dd">
+      <div className="dd-section">
+        <div className="dd-section-label">The LLM Is the Brain, Tools Are Its Hands</div>
+        <ArchFlow nodes={[
+          { icon: '💬', name: 'Context', desc: 'System prompt + the user\'s profile from the browser + the last 8 turns of conversation + the new message. Follow-ups like "and what about Osaka?" resolve from history' },
+          { icon: '🧠', name: 'LLM Decides', desc: 'gpt-oss-20b sees all 10 tools via native function calling and chooses: answer directly, call tools (several at once), or call deep_research. No regex router, no planner' },
+          { icon: '🔧', name: 'Tools', desc: 'Results come back as tool messages; the loop runs until the model answers, with a budget of turns and tool calls and a final turn where tools are withheld' },
+          { icon: '🔍', name: 'Critic', desc: 'Only when tools returned data: gpt-oss-120b checks every claim against them, the answer is rewritten once if needed, and a failed check is reported as "unverified"' },
+        ]} />
+      </div>
+
+      <div className="dd-section">
+        <div className="dd-section-label">Key Metrics</div>
+        <Metrics items={[
+          { val: '96.6%', label: 'Eval cases passed (56/58)', color: '#34d399' },
+          { val: '96%', label: 'Right choice: direct / tools / research', color: '#22d3ee' },
+          { val: '1.1s', label: 'Median, answered directly', color: '#8b5cf6' },
+          { val: '3.5s', label: 'Median, with tools', color: '#f59e0b' },
+          { val: '10', label: 'Tools incl. deep_research', color: '#34d399' },
+          { val: '163', label: 'Offline tests', color: '#22d3ee' },
+          { val: '0', label: 'Regex routing rules', color: '#8b5cf6' },
+          { val: '~3.5', label: 'LLM calls per message', color: '#f59e0b' },
+        ]} />
+      </div>
+
+      <div className="dd-section">
+        <div className="dd-section-label">v1 → v2: What Changed and Why</div>
+        <div className="dd-ablation">
+          <div className="dd-abl-header">
+            <div className="dd-abl-cell dd-abl-corner">Aspect</div>
+            <div className="dd-abl-cell dd-abl-col">v1</div>
+            <div className="dd-abl-cell dd-abl-col">v2 (now)</div>
+          </div>
           {[
-            { step: '01', icon: '🧩', name: 'Aspect Decomposition', desc: 'Breaks complex tasks (e.g. "plan a 10-day Japan trip") into independently executable sub-goals', color: '#8b5cf6' },
-            { step: '02', icon: '⚡', name: 'Iterative Execution', desc: 'Execute each aspect → check coverage → continue or synthesize. Each aspect can trigger its own tool calls', color: '#22d3ee' },
-            { step: '03', icon: '📊', name: 'Coverage Gate', desc: 'Tracks which aspects have been addressed. Prevents premature synthesis — ensures completeness across all sub-goals', color: '#34d399' },
-            { step: '04', icon: '📝', name: 'Structured Synthesis', desc: 'Combines all aspect results into a coherent final answer with proper structure and cross-referencing', color: '#f59e0b' },
-          ].map((s, i) => (
-            <div className="dd-pipe-stage" key={s.step}>
-              <div className="dd-pipe-step" style={{ background: s.color + '22', borderColor: s.color, color: s.color }}>{s.step}</div>
-              <div className="dd-pipe-icon">{s.icon}</div>
-              <div className="dd-pipe-name">{s.name}</div>
-              <div className="dd-pipe-desc">{s.desc}</div>
-              {i < 3 && <div className="dd-pipe-arrow" style={{ color: s.color }}>↓</div>}
+            ['Who decides', '200-line regex router (85% on evals)', 'The LLM, per message'],
+            ['Tool calls', 'JSON-mode text + custom parser', 'Native function calling'],
+            ['Multi-step', 'Planner → executor → synthesizer (7–25 calls)', 'deep_research tool, parallel'],
+            ['Memory', 'Server-side FAISS + torch', 'History + browser profile, stateless server'],
+            ['Answer check', 'Same 8B model, fails open', '120B critic, grounded, fails closed'],
+            ['Progress', 'Shown after the answer', 'Live over Server-Sent Events'],
+            ['Quality', 'Untested end to end', '58-case eval, replayable tool outputs'],
+          ].map(([aspect, before, after], i) => (
+            <div className="dd-abl-row" key={i}>
+              <div className="dd-abl-cell dd-abl-row-label">{aspect}</div>
+              <div className="dd-abl-cell dd-abl-val">{before}</div>
+              <div className="dd-abl-cell dd-abl-val dd-abl-best">{after}</div>
             </div>
           ))}
         </div>
+        <p className="dd-abl-note">Regex routing can&apos;t cover every phrasing — &quot;I&apos;m going to Paris tomorrow, will it rain?&quot; was sent away from the weather tool because of &quot;I&apos;m&quot;. With native function calling the decision happens inside the call that answers, so letting the LLM route costs prompt tokens, not extra calls.</p>
+      </div>
+
+      <div className="dd-section">
+        <div className="dd-section-label">deep_research — Parallel Research as a Tool</div>
+        <Pipeline stages={[
+          { step: '01', icon: '🗺️', name: 'LLM Picks the Topics', desc: 'For a trip plan or a report, the answering model calls deep_research(goal, topics) — e.g. budget hotels, free sights, local transport', color: '#8b5cf6' },
+          { step: '02', icon: '⚡', name: 'Researched in Parallel', desc: 'A research sub-agent works each topic concurrently with search-type tools only — it can\'t call deep_research, so research can\'t recurse', color: '#22d3ee' },
+          { step: '03', icon: '🎚️', name: 'Shared Budget & Retries', desc: 'Topics share one tool budget (at least two calls each); a weak result is retried with a broader search', color: '#34d399' },
+          { step: '04', icon: '📝', name: 'LLM Writes the Answer', desc: 'Notes per topic go back to the answering model, which writes the structured plan and works out itineraries and budget totals — never inventing current prices', color: '#f59e0b' },
+        ]} />
+      </div>
+
+      <div className="dd-section">
+        <div className="dd-section-label">Eval Results by Kind of Request (final run)</div>
+        <div className="dd-data-bars">
+          {[
+            { cat: 'Answer directly (chat, creative, advice, concepts)', pass: 22, total: 23 },
+            { cat: 'Single tool (math, units, time, define, translate, weather, URL)', pass: 12, total: 13 },
+            { cat: 'Live data & facts', pass: 8, total: 8 },
+            { cat: 'Several tools & follow-ups from history', pass: 7, total: 7 },
+            { cat: 'Deep research (trips, reports)', pass: 4, total: 4 },
+            { cat: 'Judgment calls (any choice accepted)', pass: 3, total: 3 },
+          ].map(d => (
+            <div className="dd-bar-row" key={d.cat}>
+              <span className="dd-bar-label">{d.cat}</span>
+              <div className="dd-bar-track"><div className="dd-bar-fill" style={{ width: `${(d.pass / d.total) * 100}%` }} /></div>
+              <span className="dd-bar-count">{d.pass}/{d.total}</span>
+            </div>
+          ))}
+        </div>
+        <p className="dd-note">Network tools replay recorded outputs so runs are repeatable while the LLM stays live. The two misses are judgment calls with correct answers (looked up &quot;what is a GDP?&quot;; translated &quot;thank you&quot; to French from memory) — left in rather than tuned away.</p>
       </div>
 
       <div className="dd-section">
         <div className="dd-section-label">Integrated Tool Suite</div>
         <div className="dd-tool-grid">
           {[
-            { icon: '🌤️', name: 'Weather', api: 'wttr.in' },
             { icon: '🔍', name: 'Web Search', api: 'DuckDuckGo (ddgs)' },
-            { icon: '🌐', name: 'Translation', api: 'MyMemory API' },
-            { icon: '🔗', name: 'URL Reader', api: 'readability-lxml' },
-            { icon: '🕐', name: 'Date / Time', api: 'built-in' },
-            { icon: '🧮', name: 'Calculator', api: 'safe-eval engine' },
+            { icon: '🔗', name: 'URL Reader', api: 'readability, SSRF-safe' },
+            { icon: '🌤️', name: 'Weather', api: 'wttr.in' },
+            { icon: '🧮', name: 'Calculator', api: 'AST evaluator' },
             { icon: '📚', name: 'Wikipedia', api: 'Wikipedia REST API' },
-            { icon: '💱', name: 'Unit Converter', api: 'built-in tables' },
             { icon: '📖', name: 'Dictionary', api: 'Free Dictionary API' },
+            { icon: '🌐', name: 'Translation', api: 'MyMemory API' },
+            { icon: '💱', name: 'Unit Converter', api: 'built-in tables' },
+            { icon: '🕐', name: 'Date / Time', api: 'zoneinfo' },
+            { icon: '🗺️', name: 'Deep Research', api: 'parallel sub-agents' },
           ].map(t => (
             <div className="dd-tool-card" key={t.name}>
               <span className="dd-tool-icon">{t.icon}</span>
@@ -339,89 +485,18 @@ export function AgentDeepDive() {
             </div>
           ))}
         </div>
-        <p className="dd-note">Schema-validated execution with structured error messages for missing tools, missing inputs, and type mismatches. get_schemas() provides dynamic prompt construction.</p>
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">Hybrid Memory System</div>
-        <div className="dd-memory">
-          <div className="dd-mem-block">
-            <div className="dd-mem-title">🔮 Semantic Memory — FAISS Vector Store</div>
-            <ul className="dd-mem-list">
-              <li>all-MiniLM-L6-v2 embeddings (384-dim, sentence-transformers)</li>
-              <li>FAISS IndexFlatIP with IndexIDMap — NumPy fallback for zero-dep</li>
-              <li>L2 normalization converts inner-product to cosine similarity</li>
-              <li>Hybrid retrieval: vector similarity + keyword overlap gating</li>
-              <li>Recency-based decay — older memories lose relevance weight</li>
-              <li>Confidence gating — only stores memories above threshold</li>
-              <li>Semantic deduplication prevents redundant context</li>
-              <li>Thread-safe: threading.Lock on all mutations</li>
-            </ul>
-          </div>
-          <div className="dd-mem-connector">⟷</div>
-          <div className="dd-mem-block">
-            <div className="dd-mem-title">💬 Memory Analyzer + Conversation Buffer</div>
-            <ul className="dd-mem-list">
-              <li>LLM-based extraction of profile/session facts from conversations</li>
-              <li>Rejects speculative language ("I think", "maybe")</li>
-              <li>Confidence scoring per extracted fact</li>
-              <li>Memory types: Profile (persistent) + Session (contextual)</li>
-              <li>Sliding-window context (last N turns)</li>
-              <li>Token-aware truncation for context window management</li>
-              <li>Injected into every planner prompt</li>
-              <li>Lazy loading with double-checked locking pattern</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div className="dd-section">
-        <div className="dd-section-label">Test Coverage Breakdown</div>
-        <div className="dd-data-bars">
-          {[
-            { cat: 'Query Classifier', pct: 19, count: 17 },
-            { cat: 'Calculator Tool', pct: 16, count: 14 },
-            { cat: 'Unit Converter', pct: 12, count: 11 },
-            { cat: 'DateTime Tool', pct: 10, count: 9 },
-            { cat: 'Translation Tool', pct: 6, count: 5 },
-            { cat: 'Dictionary Tool', pct: 4, count: 4 },
-            { cat: 'Wikipedia Tool', pct: 4, count: 4 },
-            { cat: 'Parser', pct: 4, count: 4 },
-            { cat: 'Tool Registry', pct: 4, count: 4 },
-            { cat: 'Key Rotation', pct: 4, count: 4 },
-            { cat: 'Memory Store', pct: 3, count: 3 },
-            { cat: 'Planner', pct: 3, count: 3 },
-            { cat: 'Config', pct: 3, count: 3 },
-            { cat: 'Service Layer', pct: 3, count: 3 },
-            { cat: 'Executor Fast-Path', pct: 2, count: 2 },
-          ].map(d => (
-            <div className="dd-bar-row" key={d.cat}>
-              <span className="dd-bar-label">{d.cat}</span>
-              <div className="dd-bar-track"><div className="dd-bar-fill" style={{ width: `${d.pct * 5}%` }} /></div>
-              <span className="dd-bar-count">{d.count}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="dd-section">
-        <div className="dd-section-label">Infrastructure & Engineering</div>
-        <div className="dd-eng-grid">
-          {[
-            { icon: '🔄', title: 'Streaming UI', desc: 'Real-time SSE token streaming with React 19 — shows agent thinking process live as it reasons through tool calls' },
-            { icon: '🔑', title: 'Proactive Rate Limiting', desc: '"Most-rested-key" selection across N API keys with per-key timestamp tracking. Eliminates 429 errors before they happen' },
-            { icon: '📦', title: 'Docker Ready', desc: 'Full Docker Compose with hot-reload for dev. Environment-based secrets management, no hardcoded keys' },
-            { icon: '🚀', title: 'Production Deployed', desc: 'Vercel (React frontend) + HuggingFace Spaces (FastAPI backend). CORS-enabled, environment-based config' },
-            { icon: '⚙️', title: 'Tech Stack', desc: 'Python 3.12, FastAPI, React 19, Vite, Groq API (Llama 3.1 8B Instant), FAISS, sentence-transformers' },
-            { icon: '🛡️', title: 'Error Recovery', desc: 'Exponential backoff with jitter on API failures. Structured error messages for all tool execution failures' },
-          ].map(e => (
-            <div className="dd-eng-card" key={e.title}>
-              <div className="dd-eng-icon">{e.icon}</div>
-              <div className="dd-eng-title">{e.title}</div>
-              <div className="dd-eng-desc">{e.desc}</div>
-            </div>
-          ))}
-        </div>
+        <div className="dd-section-label">Production Engineering</div>
+        <EngGrid items={[
+          { icon: '🔑', title: 'Rate-Limit Aware', desc: 'Rotates Groq keys most-rested first; on a 429 the key is benched for Groq\'s own retry hint (minutes for daily limits) and the call moves on. When every key is out, it fails fast with a clear message' },
+          { icon: '📊', title: 'Quota Meter + Own Key', desc: 'The header shows the free tier left (requests exact from Groq, daily tokens estimated). Visitors can add their own key — kept in their browser, used per request, never stored or logged' },
+          { icon: '🛡️', title: 'Hardened Tools', desc: 'AST calculator with size limits (no eval), web reader that blocks private addresses and only opens URLs the user gave or search returned' },
+          { icon: '📡', title: 'Live Trace', desc: 'Tool calls and research topics stream over SSE; the insights panel shows decision, confidence, cost and every step' },
+          { icon: '🧵', title: 'Concurrency', desc: 'Sync endpoints on FastAPI\'s threadpool, request-scoped caches, contextvars carrying request IDs into worker threads' },
+          { icon: '🚀', title: 'Deployed', desc: 'Vercel (React 19) + Hugging Face Spaces (FastAPI, Docker). Stateless server: no torch, small image, fast cold starts' },
+        ]} />
       </div>
     </div>
   );
@@ -566,7 +641,8 @@ export function ToolForgeDeepDive() {
       </div>
 
       <div className="dd-section">
-        <div className="dd-section-label">Production Integration (249 lines)</div>
+        <div className="dd-section-label">Integration into the Agent (v1)</div>
+        <p className="dd-note">ToolForge served as the Autonomous Agent&apos;s feature-flagged router in its first version. The agent has since moved to LLM-native function calling, so ToolForge now stands on its own as a routing model.</p>
         <div className="dd-eng-grid">
           {[
             { icon: '🔀', title: 'Feature Flag', desc: 'TOOLFORGE_ENABLED env var. Lazy adapter loading — only loaded on first query. Adapter path configurable via TOOLFORGE_ADAPTER_PATH' },

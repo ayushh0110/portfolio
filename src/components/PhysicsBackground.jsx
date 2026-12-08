@@ -96,6 +96,45 @@ export default function PhysicsBackground() {
     window.addEventListener('mousemove', onMouseMove);
     window.addEventListener('mouseleave', onMouseLeave);
 
+    /* ── Touch: a finger pushes orbs like the mouse does ─────── */
+    function onTouch(e) {
+      const t = e.touches[0];
+      if (t) mouse.current = v(t.clientX, t.clientY);
+    }
+    window.addEventListener('touchstart', onTouch, { passive: true });
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    window.addEventListener('touchend', onMouseLeave, { passive: true });
+
+    /* ── Device tilt: orbs roll toward the low side ──────────── */
+    // Side-to-side tilt is absolute (flat = no pull). Front-to-back is
+    // measured against a slowly adapting baseline, since nobody holds a
+    // phone flat: tilting it moves the orbs, holding still lets them settle.
+    const tilt = { x: 0, y: 0 };
+    let baseY = null;
+    function onOrientation(e) {
+      if (e.beta == null || e.gamma == null) return;
+      const angle = (screen.orientation && screen.orientation.angle) ?? window.orientation ?? 0;
+      let x = e.gamma, y = e.beta;
+      if (angle === 90) { x = e.beta; y = -e.gamma; }
+      else if (angle === -90 || angle === 270) { x = -e.beta; y = e.gamma; }
+      else if (angle === 180) { x = -e.gamma; y = -e.beta; }
+      baseY = baseY == null ? y : baseY + (y - baseY) * 0.004;
+      const clamp = (a) => Math.max(-45, Math.min(45, a)) * Math.PI / 180;
+      tilt.x = Math.sin(clamp(x));
+      tilt.y = Math.sin(clamp(y - baseY));
+    }
+    window.addEventListener('deviceorientation', onOrientation);
+
+    // iOS 13+ only sends orientation events after the user grants access,
+    // and the request must come from a tap.
+    function askMotionPermission() {
+      const DOE = window.DeviceOrientationEvent;
+      if (DOE && typeof DOE.requestPermission === 'function') {
+        DOE.requestPermission().catch(() => {});
+      }
+    }
+    window.addEventListener('touchend', askMotionPermission, { once: true });
+
     /* ── Physics + render loop ────────────────────────────────── */
     function tick() {
       ctx.clearRect(0, 0, w, h);
@@ -107,6 +146,10 @@ export default function PhysicsBackground() {
 
         // — Buoyancy: gentle upward drift
         p.vel.y -= 0.003;
+
+        // — Device tilt (zero on desktops)
+        p.vel.x += tilt.x * 0.09;
+        p.vel.y += tilt.y * 0.09;
 
         // — Slight horizontal wander
         p.vel.x += (Math.random() - 0.5) * 0.008;
@@ -183,6 +226,11 @@ export default function PhysicsBackground() {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mouseleave', onMouseLeave);
+      window.removeEventListener('touchstart', onTouch);
+      window.removeEventListener('touchmove', onTouch);
+      window.removeEventListener('touchend', onMouseLeave);
+      window.removeEventListener('deviceorientation', onOrientation);
+      window.removeEventListener('touchend', askMotionPermission);
     };
   }, []);
 

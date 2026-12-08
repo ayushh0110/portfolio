@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { RESUME_URL } from '../data/links';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -29,6 +30,9 @@ export default function Navbar() {
           {links.map(l => (
             <a key={l.label} href={l.href} className="nav-link">{l.label}</a>
           ))}
+          {RESUME_URL && (
+            <a href={RESUME_URL} target="_blank" rel="noreferrer" className="nav-link">Resume ↗</a>
+          )}
           <a
             href="mailto:shekharayush56@gmail.com"
             className="nav-cta"

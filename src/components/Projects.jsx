@@ -1,12 +1,20 @@
 import { useState } from 'react';
 import { projects } from '../data/projects';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { ScreenMindDeepDive, AgentDeepDive, ToolForgeDeepDive } from './ProjectDeepDive';
+import { ScreenMindDeepDive, WSRDeepDive, AgentDeepDive, ToolForgeDeepDive } from './ProjectDeepDive';
+
+// Projects with a full architecture deep dive, keyed by projects.js `deepDive`
+const DEEP_DIVES = {
+  screenmind: ScreenMindDeepDive,
+  wsr: WSRDeepDive,
+  agent: AgentDeepDive,
+  toolforge: ToolForgeDeepDive,
+};
 
 // Tag-based categories derived from actual project tech stacks
 const categories = [
   { label: 'All', filter: () => true },
-  { label: 'Agentic AI', filter: p => [1, 2, 3].includes(p.id) },
+  { label: 'LLM Systems', filter: p => !!p.deepDive },
   { label: 'Computer Vision', filter: p => p.tags.some(t => ['CNN', 'GradCAM', 'OpenCV', 'LBPH'].includes(t)) },
   { label: 'NLP', filter: p => p.tags.some(t => ['BART', 'T5', 'PEGASUS', 'CodeBERT'].includes(t)) },
   { label: 'Full Stack', filter: p => p.tags.some(t => ['React', 'React 19', 'FastAPI', 'Flask', 'Android'].includes(t)) },
@@ -23,9 +31,8 @@ export default function Projects() {
   const filtered = projects.filter(activeCat.filter);
 
   const renderDetails = (project) => {
-    if (project.id === 1) return <ScreenMindDeepDive />;
-    if (project.id === 2) return <AgentDeepDive />;
-    if (project.id === 3) return <ToolForgeDeepDive />;
+    const DeepDive = DEEP_DIVES[project.deepDive];
+    if (DeepDive) return <DeepDive />;
     if (!project.highlights || project.highlights.length === 0) return null;
     return (
       <div className="project-highlights">
@@ -57,7 +64,7 @@ export default function Projects() {
         <p className="section-label">What I've built</p>
         <h2 className="section-title">Featured <span className="grad-text">Projects</span></h2>
         <p className="section-subtitle">
-          A collection of AI, ML, and full-stack projects — from autonomous agentic pipelines to deployed ML models with explainability.
+          A collection of AI, ML, and full-stack projects — from LLM debugging and agentic systems to deployed ML models with explainability.
         </p>
 
         <div className="projects-filters">
@@ -74,7 +81,7 @@ export default function Projects() {
             return (
               <div key={ri}>
                 <div className="projects-grid">
-                  {row.map((p, ci) => (
+                  {row.map((p) => (
                     <div className="project-card" key={p.id}>
                       {p.featured && <span className="project-featured">★ Featured</span>}
                       <div className="project-card-top">
@@ -83,6 +90,21 @@ export default function Projects() {
                           {p.article && (
                             <a href={p.article} target="_blank" rel="noreferrer" className="project-link" title="Article">
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                            </a>
+                          )}
+                          {p.paper && (
+                            <a href={p.paper} target="_blank" rel="noreferrer" className="project-link" title="Paper (preprint)">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+                            </a>
+                          )}
+                          {p.video && (
+                            <a href={p.video} target="_blank" rel="noreferrer" className="project-link" title="Video walkthrough">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="5" width="20" height="14" rx="3"/><polygon points="10 9 15 12 10 15" fill="currentColor"/></svg>
+                            </a>
+                          )}
+                          {p.pypi && (
+                            <a href={p.pypi} target="_blank" rel="noreferrer" className="project-link" title="PyPI package">
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
                             </a>
                           )}
                           {p.live && (
@@ -104,8 +126,8 @@ export default function Projects() {
                         onClick={() => setExpanded(expanded === p.id ? null : p.id)}
                       >
                         {expanded === p.id
-                          ? (p.id <= 3 ? '▾ Close deep dive' : '▾ Hide details')
-                          : (p.id <= 3 ? '▸ Explore architecture & metrics' : '▸ Show technical details')
+                          ? (p.deepDive ? '▾ Close deep dive' : '▾ Hide details')
+                          : (p.deepDive ? '▸ Explore architecture & metrics' : '▸ Show technical details')
                         }
                       </button>
                       <div className="project-tags">
